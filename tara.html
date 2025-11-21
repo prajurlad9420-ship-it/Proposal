@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Tarak ❤️</title>
+
+<style>
+    body {
+        background: linear-gradient(#ffe4f2, #ffd6ec);
+        font-family: "Poppins", sans-serif;
+        text-align: center;
+        overflow: hidden;
+        height: 100vh;
+        margin: 0;
+        padding-top: 80px;
+    }
+
+    h1, h2 {
+        color: #ff3e96;
+        font-size: 32px;
+        margin-bottom: 40px;
+    }
+
+    .btn {
+        padding: 12px 28px;
+        border: none;
+        border-radius: 8px;
+        font-size: 18px;
+        cursor: pointer;
+        margin: 15px;
+        transition: 0.2s;
+    }
+
+    #yesBtn, #yesLoveBtn {
+        background: #ff69b4;
+        color: white;
+    }
+
+    #noBtn, #noLoveBtn {
+        background: #d3d3d3;
+        position: absolute;
+    }
+
+    #message {
+        margin-top: 20px;
+        font-size: 26px;
+        color: #ff1493;
+        font-weight: bold;
+        display: none;
+        width: 80%;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 1.5;
+        min-height: 60px;
+    }
+
+    #loveSection {
+        display: none;
+        margin-top: 30px;
+    }
+
+    #loveText {
+        font-size: 36px;
+        color: #ff1c93;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    #cartoon {
+        width: 260px;
+        border-radius: 12px;
+        box-shadow: 0 0 20px rgba(255, 105, 180, 0.4);
+        display: none;
+    }
+
+    /* Hearts floating */
+    .heart {
+        position: fixed;
+        bottom: -20px;
+        color: #ff77b7;
+        font-size: 24px;
+        animation: rise 5s linear infinite;
+        opacity: 0.7;
+    }
+
+    @keyframes rise {
+        0% { transform: translateY(0) scale(1); opacity: 0.8; }
+        100% { transform: translateY(-110vh) scale(1.6); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<h1>Hiii Tarakk, I wanna tell you something ❤️<br>May I?</h1>
+
+<button id="yesBtn" class="btn">Yes</button>
+<button id="noBtn" class="btn">No</button>
+
+<div id="message"></div>
+
+<div id="loveSection">
+    <div id="loveText"></div>
+
+
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("message");
+    const loveSection = document.getElementById("loveSection");
+    const loveText = document.getElementById("loveText");
+    const cartoon = document.getElementById("cartoon");
+
+    noBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 100);
+        noBtn.style.left = `${x}px`;
+        noBtn.style.top = `${y}px`;
+    });
+
+    function typeText(element, text, speed = 50, callback = null) {
+        let i = 0;
+        function type() {
+            if (i < text.length) {
+                element.innerHTML += text.charAt(i);
+                i++;
+                setTimeout(type, speed);
+            } else if (callback) {
+                callback();
+            }
+        }
+        type();
+    }
+
+    yesBtn.addEventListener("click", () => {
+        message.style.display = "block";
+        message.innerHTML = "";
+        typeText(message, "Here it is 😳💗", 55, () => {
+            setTimeout(() => {
+                message.style.display = "none";
+                loveSection.style.display = "block";
+
+                typeText(loveText, "I love you Dear ❤️❤️", 100, () => {
+                    cartoon.style.display = "block";
+                });
+            }, 1000);
+        });
+    });
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.textContent = "💗";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }
+    setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
